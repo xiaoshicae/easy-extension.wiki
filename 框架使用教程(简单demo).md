@@ -1,18 +1,17 @@
 # 快速开始
-* 完整demo代码可以参考: [easy-extension-sample](https://github.com/xiaoshicae/easy-extension-sample)
+* 完整demo代码可以参考: [easy-extension-sample](https://github.com/xiaoshicae/easy-extension-sample) 项目中的简单样例Demo [spring-boot-sample-simple](https://github.com/xiaoshicae/easy-extension-sample/tree/master/spring-boot-sample-simple)
 
-## 以SpringBoot项目为例，简单介绍框架用法
+# 样例实现效果示意图
+### 1. 系统扩展点 & 业务A和B的扩展点实现
+<img src="https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/master/doc/overview.png"  width="600" />
 
-### 样例示意图
-* 系统扩展点 & 业务实现
-![](https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/master/doc/overview.png)
-* 业务A扩展点执行最终效果
-![](https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/master/doc/biza.png)
-* 业务B扩展点执行最终效果
-![](https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/master/doc/bizb.png)
+### 2. 请求命中业务A时，扩展点实现执行最终效果
+<img src="https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/master/doc/biza.png"  width="600" />
 
+### 3. 请求命中业务B时，扩展点实现执行最终效果
+<img src="https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/master/doc/bizb.png"  width="600" />
 
-### 代码实现的效果 (不同业务注入不同扩展点实现)
+# 样例实现效果(代码示意)
 ```java
 @RestController
 @RequestMapping("/api")
@@ -39,7 +38,7 @@ public class Controller {
 }
 ```
 
-### 代码实现步骤
+# 代码实现详细步骤
 
 #### 1. maven引入
 ```xml
