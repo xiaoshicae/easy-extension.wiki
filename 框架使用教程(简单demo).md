@@ -79,7 +79,7 @@ public interface Ext3 {
 
 #### 3. 定义用于业务身份和能力匹配的参数
 ```java
-// 用于业务或者能力匹配的参数
+// 用于业务或者能力匹配的参数，通过Session传递给Business和Abibilty进行匹配判断
 public class MyParam {
     private final String name;
 
@@ -130,7 +130,7 @@ public class BusinessA extends AbstractBusiness<MyParam> implements Ext1, Ext2{
         return "x.business.a";
     }
 
-    // 命中业务A的生效条件
+    // 命中业务A的生效条件，通过Session传递下来进行匹配判断
     @Override
     public Boolean match(MyParam param) {
         return param != null && param.getName().equals("a");
@@ -173,7 +173,7 @@ public class BusinessB extends AbstractBusiness<MyParam> implements Ext1, Ext3{
         return "x.business.b";
     }
 
-    // 命中业务B的生效条件
+    // 命中业务B的生效条件，通过Session传递下来进行匹配判断
     @Override
     public Boolean match(MyParam param) {
         return param != null && param.getName().equals("b");
@@ -214,7 +214,7 @@ public class BusinessB extends AbstractBusiness<MyParam> implements Ext1, Ext3{
 @Component
 public class Interceptor implements HandlerInterceptor {
 
-    // 框架启动会自动注入ISessionManager，可以直接通过spring自动注入获取
+    // 框架启动会自动注入ISessionManager，可以直接通过spring自动注入获取，
     @Resource
     private ISessionManager<MyParam> sessionManager;
 
@@ -224,7 +224,7 @@ public class Interceptor implements HandlerInterceptor {
         // 根据入参构造用于business和ability匹配的参数
         String name = request.getParameter("name") != null ? request.getParameter("name").trim() : "unknown";
 
-        // 初始化session
+        // 初始化session，通过Session传递下去，给Business和Ability进行匹配判断
         sessionManager.initSession(new MyParam(name));
         return true;
     }
