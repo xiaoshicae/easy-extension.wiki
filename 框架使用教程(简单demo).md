@@ -271,5 +271,8 @@ request:   GET http://localhost:8080/api/process?name=b
 response:  ext1 = businessA doSomething1, ext2 = businessA doSomething2, ext3 = default doSomething3
 ```
 
+***
+
+下一章: [框架使用教程(复杂demo)](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B(%E5%A4%8D%E6%9D%82demo))  &nbsp; 上一章: [框架核心概念](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
 
 
