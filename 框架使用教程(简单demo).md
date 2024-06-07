@@ -1,4 +1,4 @@
-# 快速开始
+# 简单场景Demo演示(不考虑能力叠加)
 * 完整demo代码可以参考: [easy-extension-sample](https://github.com/xiaoshicae/easy-extension-sample) 项目中的简单样例Demo [spring-boot-sample-simple](https://github.com/xiaoshicae/easy-extension-sample/tree/master/spring-boot-sample-simple)
 
 # 样例实现效果示意图
