@@ -4,6 +4,8 @@
 * session根据使用的框架进行自定义实现，例如spring-mvc可以通过Interceptor实现。
 
 
+## 示意图
+<img src="https://github.com/xiaoshicae/easy-extension-sample/blob/3ddc50b0115747fe707b679916b7b48e06f96e90/doc/global-arc.png" width="1000" height="500">
 ## Session实现demo
 ```java
 
