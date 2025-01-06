@@ -17,7 +17,7 @@ Easy-Extension框架主要解决`复杂系统的扩展性问题`，适用于有�
     <version>3.0.1</version>
 </dependency>
 ```
-## 🔖 yml配置文件
+## 🔖 springboot项目yml配置
 ```yaml
 easy-extension:
   # 允许未知业务，默认false
