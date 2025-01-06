@@ -6,7 +6,7 @@ Easy-Extension框架主要解决`复杂系统的扩展性问题`，适用于有�
 * **管理后台**: 提供可视化的管理后台能力，方便查看系统扩展点，能力，业务接入情况，同时提供了扩展点冲突检测等功能。
 
 ## 🖇️ 架构
-<img src="https://raw.githubusercontent.com/xiaoshicae/easy-extension-sample/refs/heads/master/doc/global-arc.svg" width="1000" height="500">
+<img src="https://github.com/xiaoshicae/easy-extension-sample/blob/3ddc50b0115747fe707b679916b7b48e06f96e90/doc/global-arc.png" width="1000" height="500">
 
 ## ⭐️ easy-extension接入
 
