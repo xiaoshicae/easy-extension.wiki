@@ -1,0 +1,51 @@
+# Session
+* session是一次请求的上下文信息，在扩展点调用前，需要进行业务和能力是否生效的判断调用 (即调用match判断是否生效)。
+* session本质是个threadlocal定义的属性，因此处理完成后建议手动remove(当然框架在session init时候也会remove一下，避免代码逻辑忘记remove)。
+* session根据使用的框架进行自定义实现，例如spring-mvc可以通过Interceptor实现。
+
+## Session实现demo
+```java
+
+/**
+ * web请求的Interceptor
+ * 在请求处理前，准备好生效匹配的参数<MatchParam>
+ * 传给EasyExtension的ISessionManager进行管理，后续扩展点调用是会遍历判断哪个业务和哪些能力生效(即调用match判断是否生效)
+ */
+@Component
+public class WebInterceptorConfigurer implements WebMvcConfigurer {
+
+    @Resource
+    private ISessionManager<MatchParam> sessionManager;
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        HandlerInterceptor interceptor = new HandlerInterceptor() {
+
+            // 请求开始前需要初始化session
+            // 注入匹配参数，用于Business生效匹配
+            @Override
+            public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+                String name = request.getParameter("name") != null ? request.getParameter("name").trim() : "unknown";
+                String value = request.getParameter("value") != null ? request.getParameter("value").trim() : "unknown";
+                sessionManager.initSession(new MatchParam(name, value));
+                return true;
+            }
+
+            // 请求结束后需要清空session
+            @Override
+            public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
+                sessionManager.removeSession();
+            }
+        };
+
+        registry.addInterceptor(interceptor).addPathPatterns("/api/**");
+    }
+}
+```
+
+
+***
+上一章: [框架配置文件](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
+
+
+
