@@ -5,7 +5,7 @@
 
 
 ## 示意图
-<img src="https://github.com/xiaoshicae/easy-extension-sample/blob/3ddc50b0115747fe707b679916b7b48e06f96e90/doc/session.png" width="1000" height="500">
+<img src="https://github.com/xiaoshicae/easy-extension-sample/blob/3ddc50b0115747fe707b679916b7b48e06f96e90/doc/session.png" width="600" height="800">
 
 
 ## Session实现demo
