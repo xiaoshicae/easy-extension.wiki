@@ -45,7 +45,7 @@ public class WebInterceptorConfigurer implements WebMvcConfigurer {
 
 
 ***
-上一章: [框架配置文件](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
+上一章: [业务](https://github.com/xiaoshicae/easy-extension/wiki/%E4%B8%9A%E5%8A%A1) &nbsp; 下一章: [扩展点注入](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9%E6%B3%A8%E5%85%A5)
 
 
 
