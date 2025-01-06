@@ -1,6 +1,6 @@
 # [Home](https://github.com/xiaoshicae/easy-extension/wiki)
 
-# [框架核心概念](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
+# [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
 
 # [框架使用教程(简单demo)](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B(%E7%AE%80%E5%8D%95demo))
 
