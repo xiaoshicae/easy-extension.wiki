@@ -38,18 +38,17 @@ easy-extension:
 ```
 
 ## 📖 文档模块简介
-* **扩展点**: 介绍扩展点及默认实现。
-* **能力**: 介绍能力定义。
-* **业务**: 介绍业务定义。
-* **Session**: 介绍session，分析一次完整请求处理流程。
-* **依赖注入**: 介绍如何注入扩展点。
-* **冲突策略**: 介绍扩展点冲突，以及冲突解决策略。
-* **使用样例**: 以一个完整的样例进行分析，介绍框架如何使用。
-* **管理后台**: 介绍管理后台的启用，以及提供的能力情况。
-* **其它**: 讨论下系统设计及可能的迭代方向。
+* [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9): 介绍扩展点及默认实现。
+* [能力](https://github.com/xiaoshicae/easy-extension/wiki/%E8%83%BD%E5%8A%9B): 介绍能力定义。
+* [业务](https://github.com/xiaoshicae/easy-extension/wiki/%E4%B8%9A%E5%8A%A1): 介绍业务定义。
+* [Session](https://github.com/xiaoshicae/easy-extension/wiki/Session): 介绍session，分析一次完整请求处理流程。
+* [扩展点注入](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9%E6%B3%A8%E5%85%A5): 介绍如何注入扩展点及使用。
+* [冲突解决策略](https://github.com/xiaoshicae/easy-extension/wiki/%E5%86%B2%E7%AA%81%E8%A7%A3%E5%86%B3%E7%AD%96%E7%95%A5): 介绍扩展点冲突，以及冲突解决策略。
+* [样例分析](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A0%B7%E4%BE%8B%E5%88%86%E6%9E%90): 以一个完整的样例进行分析，介绍框架如何使用。
+* [管理后台](https://github.com/xiaoshicae/easy-extension/wiki/%E7%AE%A1%E7%90%86%E5%90%8E%E5%8F%B0): 介绍管理后台的启用，以及提供的能力情况。
+* [其它](https://github.com/xiaoshicae/easy-extension/wiki/%E5%85%B6%E5%AE%83): 讨论下系统设计及可能的迭代方向。
 
 
 ***
 
-
-* 下一章:  [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A1%86%E6%9E%B6%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5)
+* 下一章:  [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9)
