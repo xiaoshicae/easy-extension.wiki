@@ -1,6 +1,8 @@
+## 简介
 * session是一次请求的上下文信息，在扩展点调用前，需要进行业务和能力是否生效的判断调用 (即调用match判断是否生效)。
 * session本质是个threadlocal定义的属性，因此处理完成后建议手动remove(当然框架在session init时候也会remove一下，避免代码逻辑忘记remove)。
 * session根据使用的框架进行自定义实现，例如spring-mvc可以通过Interceptor实现。
+
 
 ## Session实现demo
 ```java
