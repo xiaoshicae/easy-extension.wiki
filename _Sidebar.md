@@ -14,6 +14,8 @@
 
 # [样例分析](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A0%B7%E4%BE%8B%E5%88%86%E6%9E%90)
 
+# [多业务场景](https://github.com/xiaoshicae/easy-extension/wiki/%E5%A4%9A%E4%B8%9A%E5%8A%A1%E5%9C%BA%E6%99%AF)
+
 # [管理后台](https://github.com/xiaoshicae/easy-extension/wiki/%E7%AE%A1%E7%90%86%E5%90%8E%E5%8F%B0)
 
 # [其它](https://github.com/xiaoshicae/easy-extension/wiki/%E5%85%B6%E5%AE%83)
