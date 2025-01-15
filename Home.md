@@ -3,6 +3,7 @@ Easy-Extension框架主要解决`复杂系统的扩展性问题`，适用于有�
 
 ## ✨ v3新特性
 * **注解**: 支持通过注解的方式注册Ability和Business，简洁灵活。
+* **Scope**: 支持一次请求命中多个业务的场景。
 * **管理后台**: 提供可视化的管理后台能力，方便查看系统扩展点，能力，业务接入情况，同时提供了扩展点冲突检测等功能。
 
 ## 🖇️ 架构
@@ -14,7 +15,7 @@ Easy-Extension框架主要解决`复杂系统的扩展性问题`，适用于有�
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-spring-boot-starter</artifactId>
-    <version>3.0.4</version>
+    <version>3.0.5</version>
 </dependency>
 ```
 ## 🔖 springboot项目yml配置
