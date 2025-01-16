@@ -15,7 +15,7 @@ Easy-Extension框架主要解决`复杂系统的扩展性问题`，适用于有�
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-spring-boot-starter</artifactId>
-    <version>3.0.6</version>
+    <version>3.0.7</version>
 </dependency>
 ```
 ## 🔖 springboot项目yml配置
