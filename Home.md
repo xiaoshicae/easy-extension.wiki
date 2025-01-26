@@ -34,9 +34,13 @@ easy-extension:
     # 系统文档访问地址，如果设置会体现在管理后台的右上角
     docUrl: "https://github.com/xiaoshicae/easy-extension"
     # 管理后台 访问地址，默认/easy-extension-admin
-    path: /my-extension-admin
+    path: /easy-extension-admin
              
 ```
+
+## Admin 在线体验
+* 在线体验地址: https://www.xlemon.site/easy-extension-admin
+
 
 ## 📖 文档模块简介
 * [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9): 介绍扩展点及默认实现。
