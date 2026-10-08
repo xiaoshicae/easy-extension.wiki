@@ -1,59 +1,100 @@
 # 框架简介
-Easy-Extension框架主要解决`复杂系统的扩展性问题`，适用于有多接入方，且不同接入方有定制化的扩展诉求场景。例如电商交易，履约等中台系统。
 
-## ✨ v3新特性
-* **注解**: 支持通过注解的方式注册Ability和Business，简洁灵活。
-* **Scope**: 支持一次请求命中多个业务的场景。
-* **管理后台**: 提供可视化的管理后台能力，方便查看系统扩展点，能力，业务接入情况，同时提供了扩展点冲突检测等功能。
+Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性问题`：一个系统接入多个业务方，每个业务方都有定制逻辑时，用**扩展点**替代散落各处的 if-else。适用于电商交易、履约等多接入方的中台系统。
 
-## 🖇️ 架构
-<img src="https://github.com/xiaoshicae/easy-extension-sample/blob/3ddc50b0115747fe707b679916b7b48e06f96e90/doc/global-arc.png">
+> 本 Wiki 对应 **4.x**（当前 4.0.0）。4.0 与 3.x 不兼容，从 3.x 升级请看 [升级指南](升级指南)。
 
-## ⭐️ easy-extension接入
+## 🧩 核心概念
+
+<img src="https://raw.githubusercontent.com/xiaoshicae/easy-extension/main/doc/concept.svg" alt="核心概念">
+
+| 概念 | 注解 | 说明 |
+|---|---|---|
+| 扩展点 | `@ExtensionPoint` | 接口契约，规定"做什么"(运费计算、订单校验……) |
+| 能力 | `@Ability` | 可被多个业务复用的实现(包邮、VIP 券……)，实现 `Matcher<T>` 决定何时生效 |
+| 业务 | `@Business` | 接入方(零售、生鲜……)，实现 `Matcher<T>` 识别请求，`abilities` 挂载能力，也可以自己实现扩展点 |
+| 默认实现 | `@DefaultImplementation` | 兜底。每个扩展点都有，保证永远可调用 |
+
+一个请求进来，框架完成：**匹配业务 → 判断各能力是否生效 → 按 `abilities` 顺序排列 → 调用第一个实现了该扩展点的**，都没有实现时走默认实现。
+
+<img src="https://raw.githubusercontent.com/xiaoshicae/easy-extension/main/doc/how-it-works.svg" alt="运行流程">
+
+## ✨ 4.0 变化
+
+* **位置即优先级**：`@Business(abilities = {FreeShippingAbility.class, Self.class})`，不再有数字 priority 和 `"code::n"` 字符串。
+* **按扩展点兜底**：`@DefaultImplementation` 可以有多个，每个扩展点至多一个；只有 `void` 方法的扩展点由框架提供空实现。
+* **零配置**：自动扫描 Spring Boot 应用所在的包；提供一个 `MatcherParamResolver` Bean，框架自动为每个请求绑定/解绑业务身份。
+* **启动期校验**：缺少兜底、code 重复、`abilities` 引用不存在等装配错误在启动时一次性报出，不再静默回落。
+* **不可变上下文**：`ExtensionContext` 构建后不可变；`Resolution` 是线程安全的快照，可以显式传递。
+* **core 零 Spring 依赖**：只依赖 JDK 21 和 slf4j，非 Spring 项目同样可用。
+
+## ⭐️ 快速接入
+
+需要 **JDK 21**、**Spring Boot 4.x**(非 Spring 项目见 [非Spring使用](非Spring使用))。
 
 ```xml
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-spring-boot-starter</artifactId>
-    <version>3.1.1</version>
+    <version>4.0.0</version>
 </dependency>
 ```
-## 🔖 springboot项目yml配置
-```yaml
-easy-extension:
-  # 允许未知业务，默认false
-  # true: 未匹配到任何业务时，走默认兜底能力的实现 (适用于平台功能体验不不需要事先提供业务身份)
-  # false: 匹配唯一的业务身份，未匹配或匹配多个，均会抛出异常
-  # 为了提高系统健壮性，建议设为false，明确每次请求的业务身份
-  allow-unknown-business: true
-  # 是否开启日志打印
-  # true: 打印业务和能力注册情况，打印每次请求匹配的业务和能力情况
-  enable-log: true
-  # 管理后台 admin
-  admin:
-    # 系统文档访问地址，如果设置会体现在管理后台的右上角
-    docUrl: "https://github.com/xiaoshicae/easy-extension"
-    # 管理后台 访问地址，默认/easy-extension-admin
-    path: /easy-extension-admin
-             
+
+扩展点、能力、业务、默认实现会从 Spring Boot 应用所在的包**自动扫描**；分布在其他包(例如其他模块)时，用 `@ExtensionScan(basePackages = "...")` 补充：
+
+```java
+@SpringBootApplication
+@ExtensionScan(basePackages = "com.example.order")   // 可选，仅补充扫描范围
+public class Application { ... }
 ```
 
-## Admin 在线体验
-* 在线体验地址: https://www.xlemon.site/easy-extension-admin
+接入只需五步：定义[扩展点](扩展点)及默认实现 → 定义[能力](能力) → 定义[业务](业务) → 提供 `MatcherParamResolver`([Session](Session)) → 用 `@ExtensionInject` [注入使用](扩展点注入)。
 
+## 🔖 配置
 
-## 📖 文档模块简介
-* [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9): 介绍扩展点及默认实现。
-* [能力](https://github.com/xiaoshicae/easy-extension/wiki/%E8%83%BD%E5%8A%9B): 介绍能力定义。
-* [业务](https://github.com/xiaoshicae/easy-extension/wiki/%E4%B8%9A%E5%8A%A1): 介绍业务定义。
-* [Session](https://github.com/xiaoshicae/easy-extension/wiki/Session): 介绍session，分析一次完整请求处理流程。
-* [扩展点注入](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9%E6%B3%A8%E5%85%A5): 介绍如何注入扩展点及使用。
-* [冲突解决策略](https://github.com/xiaoshicae/easy-extension/wiki/%E5%86%B2%E7%AA%81%E8%A7%A3%E5%86%B3%E7%AD%96%E7%95%A5): 介绍扩展点冲突，以及冲突解决策略。
-* [样例分析](https://github.com/xiaoshicae/easy-extension/wiki/%E6%A0%B7%E4%BE%8B%E5%88%86%E6%9E%90): 以一个完整的样例进行分析，介绍框架如何使用。
-* [管理后台](https://github.com/xiaoshicae/easy-extension/wiki/%E7%AE%A1%E7%90%86%E5%90%8E%E5%8F%B0): 介绍管理后台的启用，以及提供的能力情况。
-* [其它](https://github.com/xiaoshicae/easy-extension/wiki/%E5%85%B6%E5%AE%83): 讨论下系统设计及可能的迭代方向。
+```yaml
+easy-extension:
+  # 是否允许未知业务，默认 false(严格模式)
+  # false: 每个请求必须恰好匹配一个业务，未匹配或匹配多个均抛出 ResolutionException
+  # true:  未匹配时所有扩展点走默认实现；匹配多个时按 business-match-order 选择
+  allow-unknown-business: false
+  # 放行模式下多个业务同时匹配时，按业务 code 的顺序选择
+  business-match-order: []
+  # 不绑定业务身份的路径(Ant 风格)，例如健康检查
+  session-exclude-path-patterns:
+    - /actuator/**
+  # 请求结束时兜底清理线程上残留的绑定，默认 true
+  enable-session-auto-cleanup: true
+  # 匹配参数类型，缺省由 Matcher<T> 的泛型推导
+  # matcher-param-type: com.example.OrderMatchParam
 
+logging:
+  level:
+    # 打印每次请求匹配的业务和能力(取代 3.x 的 enable-log)
+    io.github.xiaoshicae.extension.core.internal.Resolver: DEBUG
+```
+
+管理后台的配置见 [管理后台](管理后台)。
+
+## 📖 文档目录
+
+* [扩展点](扩展点)：扩展点与默认实现。
+* [能力](能力)：能力定义、依赖与互斥。
+* [业务](业务)：业务定义、`abilities` 顺序、严格模式、按 code 直达业务。
+* [Session](Session)：请求绑定，一次请求的完整处理流程。
+* [扩展点注入](扩展点注入)：`@ExtensionInject` 注入与编程式调用。
+* [冲突解决策略](冲突解决策略)：多个实现时选谁，以及如何排查。
+* [样例分析](样例分析)：用完整样例逐个分析请求结果。
+* [多业务场景](多业务场景)：多个业务同时匹配、同一请求多个身份。
+* [管理后台](管理后台)：启用、安全配置与功能。
+* [非Spring使用](非Spring使用)：不依赖 Spring 的编程式装配。
+* [升级指南](升级指南)：对照表与迁移步骤。
+* [其它](其它)：设计说明与常见问题。
+
+## 🔗 相关链接
+
+* [GitHub](https://github.com/xiaoshicae/easy-extension) · [完整样例](https://github.com/xiaoshicae/easy-extension-sample) · [CHANGELOG](https://github.com/xiaoshicae/easy-extension/blob/main/CHANGELOG.md) · [Go 版本](https://github.com/xiaoshicae/go-easy-extension)
 
 ***
 
-* 下一章:  [扩展点](https://github.com/xiaoshicae/easy-extension/wiki/%E6%89%A9%E5%B1%95%E7%82%B9)
+* 下一章: [扩展点](扩展点)
