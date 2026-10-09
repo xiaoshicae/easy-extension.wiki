@@ -6,7 +6,7 @@
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-core</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
@@ -41,13 +41,15 @@ builder 的其他选项：
 
 ```java
 public String process(String name) {
-    try (Binding binding = context.bind(new MyParam(name))) {
+    return context.callWith(new MyParam(name), () -> {           // 4.1：绑定、执行、解绑一步完成
         Ext1 ext1 = context.first(Ext1.class);                  // 第一个实现
         List<Ext3> ext3List = context.all(Ext3.class);          // 所有实现，最后是默认实现
         return ext1.doSomething1();
-    }
+    });
 }
 ```
+
+4.0 或代码块会抛受检异常时，用 `try (Binding binding = context.bind(new MyParam(name))) { ... }`。
 
 或者不使用线程绑定：
 

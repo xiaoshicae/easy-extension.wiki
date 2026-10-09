@@ -2,7 +2,7 @@
 
 Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性问题`：一个系统接入多个业务方，每个业务方都有定制逻辑时，用**扩展点**替代散落各处的 if-else。适用于电商交易、履约等多接入方的中台系统。
 
-> 本 Wiki 对应 **4.x**（当前 4.0.0）。4.0 与 3.x 不兼容，从 3.x 升级请看 [升级指南](升级指南)。
+> 本 Wiki 对应 **4.x**（当前 4.1.0）。4.0 与 3.x 不兼容，从 3.x 升级请看 [升级指南](升级指南)；4.1 与 4.0 二进制兼容。
 
 ## 🧩 核心概念
 
@@ -28,6 +28,15 @@ Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性�
 * **不可变上下文**：`ExtensionContext` 构建后不可变；`Resolution` 是线程安全的快照，可以显式传递。
 * **core 零 Spring 依赖**：只依赖 JDK 21 和 slf4j，非 Spring 项目同样可用。
 
+## 🆕 4.1 新增
+
+* `context.runWith(param, ...)` / `callWith(...)`：一行完成绑定、执行、解绑，适用于 RPC、消息、定时任务、测试等任意入口。
+* `context.wrap(task)` / `context.executor(pool)` / `easy-extension.async-propagation=true`：把绑定带到线程池和 `@Async`。
+* `context.isBound()`，`Resolution` 可直接打印；启动日志说明 HTTP 绑定的生效范围。
+* `easy-extension.session-include-path-patterns`：只对指定路径绑定业务身份。
+
+详见 [Session](Session)。
+
 ## ⭐️ 快速接入
 
 需要 **JDK 21**、**Spring Boot 4.x**(非 Spring 项目见 [非Spring使用](非Spring使用))。
@@ -36,7 +45,7 @@ Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性�
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-spring-boot-starter</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
@@ -60,9 +69,13 @@ easy-extension:
   allow-unknown-business: false
   # 放行模式下多个业务同时匹配时，按业务 code 的顺序选择
   business-match-order: []
-  # 不绑定业务身份的路径(Ant 风格)，例如健康检查
+  # 只对这些路径绑定业务身份(Ant 风格)，缺省全部(4.1)
+  session-include-path-patterns: []
+  # 不绑定业务身份的路径(Ant 风格)，例如健康检查；在包含之后排除
   session-exclude-path-patterns:
     - /actuator/**
+  # 让 @Async / applicationTaskExecutor 的任务沿用提交者的业务绑定，默认 false(4.1)
+  async-propagation: false
   # 请求结束时兜底清理线程上残留的绑定，默认 true
   enable-session-auto-cleanup: true
   # 匹配参数类型，缺省由 Matcher<T> 的泛型推导
@@ -81,7 +94,7 @@ logging:
 * [扩展点](扩展点)：扩展点与默认实现。
 * [能力](能力)：能力定义、依赖与互斥。
 * [业务](业务)：业务定义、`abilities` 顺序、严格模式、按 code 直达业务。
-* [Session](Session)：请求绑定，一次请求的完整处理流程。
+* [Session](Session)：请求绑定、各种入口的写法、换线程、排查 `NO_BINDING`。
 * [扩展点注入](扩展点注入)：`@ExtensionInject` 注入与编程式调用。
 * [冲突解决策略](冲突解决策略)：多个实现时选谁，以及如何排查。
 * [样例分析](样例分析)：用完整样例逐个分析请求结果。
