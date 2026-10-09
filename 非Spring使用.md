@@ -6,7 +6,7 @@
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-core</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 

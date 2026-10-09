@@ -2,7 +2,7 @@
 
 Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性问题`：一个系统接入多个业务方，每个业务方都有定制逻辑时，用**扩展点**替代散落各处的 if-else。适用于电商交易、履约等多接入方的中台系统。
 
-> 本 Wiki 对应 **4.x**（当前 4.1.0）。4.0 与 3.x 不兼容，从 3.x 升级请看 [升级指南](升级指南)；4.1 与 4.0 二进制兼容。
+> 本 Wiki 对应 **4.x**（当前 4.1.1）。4.0 与 3.x 不兼容，从 3.x 升级请看 [升级指南](升级指南)；4.1 与 4.0 二进制兼容。
 
 ## 🧩 核心概念
 
@@ -45,7 +45,7 @@ Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性�
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-spring-boot-starter</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.1</version>
 </dependency>
 ```
 
