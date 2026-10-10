@@ -51,11 +51,16 @@ public class MatcherParamConfig {
 }
 ```
 
-**身份只是一个业务码时更简单**(4.1)：不用自己的参数类型，业务类也不用实现 `Matcher`(能力仍要实现 `Matcher<String>`)：
+**身份只是一个业务码时更简单**：不用自己的参数类型，业务和能力实现 `Matcher<String>`，业务 `match` 自己的 code(见 [业务](业务))：
 
 ```java
-@Bean MatcherParamResolver<String> resolver()     { return request -> request.getHeader("X-Biz-Code"); }
-@Bean BusinessResolver<String> businessResolver() { return Optional::ofNullable; }   // 业务码直接当 code
+@Bean MatcherParamResolver<String> resolver() { return request -> request.getHeader("X-Biz-Code"); }
+
+@Business(code = "biz.retail")
+public class RetailBusiness implements Matcher<String>, FreightCalcExtension {
+    public boolean match(String code) { return "biz.retail".equals(code); }
+    ...
+}
 ```
 
 ### 一次请求的处理流程

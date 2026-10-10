@@ -2,7 +2,7 @@
 
 Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性问题`：一个系统接入多个业务方，每个业务方都有定制逻辑时，用**扩展点**替代散落各处的 if-else。适用于电商交易、履约等多接入方的中台系统。
 
-> 本 Wiki 对应 **4.x**（当前 4.1.1）。4.0 与 3.x 不兼容，从 3.x 升级请看 [升级指南](升级指南)；4.1 与 4.0 二进制兼容。
+> 本 Wiki 对应 **5.x**（当前 5.0.0）。5.0 起业务只靠自己的 `match` 识别，删除了 `BusinessResolver` / `BusinessSelector`；从 4.x 或 3.x 升级请看 [升级指南](升级指南)。
 
 ## 🧩 核心概念
 
@@ -45,7 +45,7 @@ Easy Extension 是一个 Java 扩展点框架，解决`复杂系统的扩展性�
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-spring-boot-starter</artifactId>
-    <version>4.1.1</version>
+    <version>5.0.0</version>
 </dependency>
 ```
 
@@ -65,10 +65,8 @@ public class Application { ... }
 easy-extension:
   # 是否允许未知业务，默认 false(严格模式)
   # false: 每个请求必须恰好匹配一个业务，未匹配或匹配多个均抛出 ResolutionException
-  # true:  未匹配时所有扩展点走默认实现；匹配多个时按 business-match-order 选择
+  # true:  未匹配时所有扩展点走默认实现；匹配多个仍然报错(5.0)
   allow-unknown-business: false
-  # 放行模式下多个业务同时匹配时，按业务 code 的顺序选择
-  business-match-order: []
   # 只对这些路径绑定业务身份(Ant 风格)，缺省全部(4.1)
   session-include-path-patterns: []
   # 不绑定业务身份的路径(Ant 风格)，例如健康检查；在包含之后排除

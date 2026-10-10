@@ -6,7 +6,7 @@
 <dependency>
     <groupId>io.github.xiaoshicae</groupId>
     <artifactId>easy-extension-core</artifactId>
-    <version>4.1.1</version>
+    <version>5.0.0</version>
 </dependency>
 ```
 
@@ -32,8 +32,6 @@ builder 的其他选项：
 | 方法 | 说明 |
 |---|---|
 | `defaultImplementationFor(point, impl)` | 只为某一个扩展点注册默认实现，适合 lambda |
-| `businessResolver(resolver)` | 按 code 直达业务，见 [业务](业务) |
-| `businessSelector(selector)` | 非严格模式下多个业务匹配时的选择策略 |
 | `matcherParamType(type)` | 显式指定匹配参数类型(缺省从 `Matcher<T>` 推导) |
 | `ability(obj, userClass)` 等 | 对象是代理时，传入被代理的用户类(注解和扩展点从它读取) |
 
